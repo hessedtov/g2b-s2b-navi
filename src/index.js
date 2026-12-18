@@ -6,7 +6,7 @@
 import DATA from "./index-data.json";
 
 const SERVER_NAME = "g2b-s2b-navi";
-const SERVER_TITLE = "나라장터·S2B 화면 내비";
+const SERVER_TITLE = "계약·G2B·S2B 내비";
 const SERVER_VERSION = "2.4.0";
 const SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
