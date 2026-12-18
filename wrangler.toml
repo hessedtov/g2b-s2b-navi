@@ -8,3 +8,11 @@ compatibility_date = "2026-11-01"
 directory = "./public"
 binding = "ASSETS"
 run_worker_first = true
+
+# 이용 기록용 D1 데이터베이스(선택). 이 부분을 지우면 기록 없이 돌아갑니다.
+# 직접 배포하는 분은 `npx wrangler d1 create <이름>`으로 만든 뒤 아래 database_name·database_id를 바꾸세요.
+[[d1_databases]]
+binding = "DB"
+database_name = "g2b-s2b-navi-logs"
+database_id = "aa0186af-ab75-4062-9617-7da572c60944"
+migrations_dir = "migrations"

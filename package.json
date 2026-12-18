@@ -7,7 +7,9 @@
     "build": "node scripts/build-index.mjs && node scripts/build-sources.mjs",
     "dev": "wrangler dev",
     "deploy": "node scripts/build-index.mjs && node scripts/build-sources.mjs && wrangler deploy",
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs",
+    "stats": "node scripts/stats.mjs",
+    "db:init": "wrangler d1 migrations apply g2b-s2b-navi-logs --remote"
   },
   "devDependencies": {
     "wrangler": "^4.0.0",

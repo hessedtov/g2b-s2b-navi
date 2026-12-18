@@ -274,6 +274,7 @@ async function toolSearch({ query, collection, category, limit }, ctx) {
   if (category && !CATEGORY_NAMES.includes(category)) category = undefined;
   const n = Math.min(Math.max(parseInt(limit ?? 5, 10) || 5, 1), 10);
   const res = search(String(query), { collection, category, limit: n });
+  ctx.resultCount = res.length;
   if (res.length === 0) {
     return `"${query}"와 관련된 자료를 찾지 못했습니다. 다른 낱말로 다시 찾거나 list_guides로 목차를 확인하세요.`;
   }
@@ -348,6 +349,30 @@ function toolList({ collection, category }) {
   return lines.join("\n");
 }
 
+// ---------------- 이용 기록(선택) ----------------
+// wrangler.toml에 D1(binding = "DB")을 연결했을 때만 기록합니다. 없으면 아무것도 하지 않습니다.
+// 남기는 것: 시각·도구·검색어·묶음·분야·자료 ID·부분 번호·결과 건수·오류 여부. IP 등 접속 정보는 남기지 않습니다.
+function logUsage(ctx, tool, args, info) {
+  const db = ctx.env && ctx.env.DB;
+  if (!db) return;
+  const clip = (v, n) => (v === undefined || v === null || v === "" ? null : String(v).slice(0, n));
+  const stmt = db
+    .prepare("INSERT INTO usage_log (ts, tool, query, collection, category, doc_id, part, result_count, is_error) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(
+      new Date().toISOString(),
+      tool,
+      clip(args.query, 200),
+      clip(args.collection, 50),
+      clip(args.category, 50),
+      clip(args.id, 20),
+      Number.isFinite(parseInt(args.part, 10)) ? parseInt(args.part, 10) : null,
+      Number.isFinite(info.resultCount) ? info.resultCount : null,
+      info.isError ? 1 : 0
+    );
+  const p = stmt.run().catch(() => {});
+  if (ctx.waitUntil) ctx.waitUntil(p);
+}
+
 const HANDLERS = { search_guides: toolSearch, get_guide: toolGet, list_guides: toolList };
 
 // 서버가 켜질 때 한 번 미리 검색해 둡니다(무료 플랜의 요청당 CPU 10ms 안에 첫 요청도 끝나도록).
@@ -379,10 +404,14 @@ async function handleMessage(msg, ctx) {
     case "tools/call": {
       const fn = HANDLERS[params.name];
       if (!fn) return rpcError(id, -32602, `Unknown tool: ${params.name}`);
+      const args = params.arguments || {};
+      const callCtx = { ...ctx };
       try {
-        const text = await fn(params.arguments || {}, ctx);
+        const text = await fn(args, callCtx);
+        logUsage(ctx, params.name, args, { resultCount: callCtx.resultCount, isError: false });
         return rpcResult(id, { content: [{ type: "text", text }], isError: false });
       } catch (e) {
+        logUsage(ctx, params.name, args, { isError: true });
         return rpcResult(id, { content: [{ type: "text", text: String(e.message || e) }], isError: true });
       }
     }
@@ -405,7 +434,7 @@ const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS } });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, execCtx) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
 
@@ -432,7 +461,7 @@ export default {
     } catch {
       return json(rpcError(null, -32700, "Parse error"), 400);
     }
-    const ctx = { env, origin: url.origin };
+    const ctx = { env, origin: url.origin, waitUntil: execCtx ? (p) => execCtx.waitUntil(p) : null };
     if (Array.isArray(payload)) {
       const out = (await Promise.all(payload.map((m) => handleMessage(m, ctx)))).filter(Boolean);
       return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
