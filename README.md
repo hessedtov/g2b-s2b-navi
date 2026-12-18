@@ -1,4 +1,6 @@
-# 나라장터·S2B·학교 계약 실무 가이드 MCP 서버 (v2.4)
+# 나라장터·S2B 화면 내비 MCP 서버 (v2.4)
+
+학교 계약 실무용 MCP 서버입니다. 나라장터·S2B 화면 조작(교육 영상·매뉴얼)과 현행 계약 기준을 근거로 답하게 합니다. (옛 이름: 나라장터·S2B·학교 계약 실무 가이드, `school-admin-guide`)
 
 > **공개 저장소에 든 자료**
 > 이 저장소에는 서버 코드와 원본 자료 중 `data/sources/rules.md`(학교 계약 현행 기준 요약 1건 + 행안부 예규 「지방자치단체 입찰 및 계약 집행기준」 제395호 장별 원문 13건)만 들어 있습니다.
@@ -33,6 +35,15 @@ Cloudflare Workers **무료 플랜**에서 돌아가며, 배포하면 누구나 
 ### v2.3~v2.4 변경
 - v2.3: 유튜브 자료에 영상 링크와 '영상 시청 권장' 표시, 답변에 '🎬 영상으로 보기'·'📎 근거' 형식 안내. 자료 목록 페이지(`/sources`)와 `SOURCES.md` 자동 생성(`scripts/build-sources.mjs`).
 - v2.4: 만두행정실(부산 기준) 묶음 제외.
+
+## 옛 주소(school-admin-guide)에서 옮기기
+
+v2.4부터 서버 이름이 `g2b-s2b-navi`로 바뀌었습니다. `npm run deploy`를 하면 **새 주소에 새 서버**가 생기고, 옛 서버는 그대로 남습니다.
+
+1. `npm run deploy` → 새 주소 `https://g2b-s2b-navi.<계정>.workers.dev/mcp` 확인
+2. Claude 설정 → 커넥터에서 커넥터 주소를 새 주소로 바꾸기(이름도 `나라장터·S2B 화면 내비`로)
+3. GAIhub 게시글 등 주소를 적어 둔 곳 고치기
+4. 며칠 뒤 Cloudflare 대시보드 → Workers 및 Pages에서 옛 `school-admin-guide` Worker 삭제
 
 ## 폴더 구성
 
@@ -80,7 +91,7 @@ npm run deploy
 - `npx wrangler login`: 브라우저가 열리면 Cloudflare에 로그인하고 **Allow(허용)**를 누릅니다.
 - `npm run deploy`: 검색 데이터를 만들고 서버를 올립니다. 처음이면 workers.dev 하위 주소 이름을 정하라고 물을 수 있습니다.
 
-끝나면 `https://school-admin-guide.<내-이름>.workers.dev` 같은 주소가 나옵니다.
+끝나면 `https://g2b-s2b-navi.<내-이름>.workers.dev` 같은 주소가 나옵니다.
 브라우저로 열어 안내 문구가 보이면 성공입니다.
 **연결용 주소는 끝에 `/mcp`를 붙인 것**입니다.
 
@@ -89,7 +100,7 @@ npm run deploy
 ### 4. (선택) 배포된 서버 시험
 
 ```
-node scripts/test.mjs https://school-admin-guide.<내-이름>.workers.dev/mcp
+node scripts/test.mjs https://g2b-s2b-navi.<내-이름>.workers.dev/mcp
 ```
 
 ---

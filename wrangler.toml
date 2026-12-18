@@ -1,5 +1,5 @@
 # Cloudflare Workers 설정 파일
-name = "school-admin-guide"        # 서버 이름 → 주소가 https://school-admin-guide.<계정>.workers.dev 가 됩니다
+name = "g2b-s2b-navi"              # 서버 이름 → 주소가 https://g2b-s2b-navi.<계정>.workers.dev 가 됩니다
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 

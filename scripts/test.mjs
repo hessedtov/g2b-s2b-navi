@@ -1,6 +1,6 @@
 // 공식 MCP 클라이언트로 서버를 시험합니다.
 // 사용법: npm run dev 로 서버를 켠 뒤, 다른 창에서 npm test
-//        배포한 서버를 시험하려면: node scripts/test.mjs https://school-admin-guide.<계정>.workers.dev/mcp
+//        배포한 서버를 시험하려면: node scripts/test.mjs https://g2b-s2b-navi.<계정>.workers.dev/mcp
 
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
