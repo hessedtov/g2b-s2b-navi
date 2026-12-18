@@ -1,4 +1,4 @@
-# 계약·G2B·S2B 내비 MCP 서버 (v2.4)
+# 계약내비 MCP 서버 (v2.4)
 
 학교 계약 실무용 MCP 서버입니다. 나라장터·S2B 화면 조작(교육 영상·매뉴얼)과 현행 계약 기준을 근거로 답하게 합니다. (옛 이름: 나라장터·S2B·학교 계약 실무 가이드, `school-admin-guide`)
 
@@ -41,7 +41,7 @@ Cloudflare Workers **무료 플랜**에서 돌아가며, 배포하면 누구나 
 v2.4부터 서버 이름이 `g2b-s2b-navi`로 바뀌었습니다. `npm run deploy`를 하면 **새 주소에 새 서버**가 생기고, 옛 서버는 그대로 남습니다.
 
 1. `npm run deploy` → 새 주소 `https://g2b-s2b-navi.<계정>.workers.dev/mcp` 확인
-2. Claude 설정 → 커넥터에서 커넥터 주소를 새 주소로 바꾸기(이름도 `계약·G2B·S2B 내비`로)
+2. Claude 설정 → 커넥터에서 커넥터 주소를 새 주소로 바꾸기(이름도 `계약내비`로)
 3. GAIhub 게시글 등 주소를 적어 둔 곳 고치기
 4. 며칠 뒤 Cloudflare 대시보드 → Workers 및 Pages에서 옛 `school-admin-guide` Worker 삭제
 

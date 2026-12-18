@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const DATA = JSON.parse(readFileSync("src/index-data.json", "utf8"));
-const TITLE = "계약·G2B·S2B 내비 MCP — 자료 목록";
+const TITLE = "계약내비 MCP — 자료 목록";
 const colName = Object.fromEntries(DATA.collections.map((c) => [c.key, c.name]));
 const docs = DATA.docs;
 
@@ -93,7 +93,7 @@ const chSummary = channels.map(([ch, list]) => `<tr><td>${h(ch)}${list.some(unof
 
 const html = `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자료 목록 — 계약·G2B·S2B 내비 MCP</title>
+<title>자료 목록 — 계약내비 MCP</title>
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e4e1d8;--card:#fff;--accent:#2f5d50;--tag:#f3e6c9;--tagfg:#6b4e12}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--muted:#a3a29b;--line:#33322e;--card:#1f1f1d;--accent:#8cc5b2;--tag:#3d3420;--tagfg:#e9cf94}}
@@ -109,7 +109,7 @@ a{color:var(--accent)}.cnt{color:var(--muted);font-weight:400;font-size:.9rem}.t
 .hide{display:none}
 </style></head><body><main>
 <h1>자료 목록</h1>
-<p class="sub">계약·G2B·S2B 내비 MCP · 기준일 ${h(DATA.builtAt)} · 전체 ${docs.length}건 (영상 ${videos.length}건 · 문서 ${others.length}건)</p>
+<p class="sub">계약내비 MCP · 기준일 ${h(DATA.builtAt)} · 전체 ${docs.length}건 (영상 ${videos.length}건 · 문서 ${others.length}건)</p>
 <div class="note">이 MCP 서버는 아래 자료를 AI가 검색할 수 있게 색인한 것입니다. 각 자료의 저작권은 원저작자(채널·기관)에 있습니다. 유튜브 자료는 영상 음성을 글로 옮긴 것이며, <span class="tag">비공식</span> 표시 채널은 사람이 교정·정리한 글입니다. 화면·메뉴는 영상 촬영 당시 기준이므로 최신 내용은 원문과 현행 법령·지침으로 확인하세요.</div>
 
 <h2>자료 묶음</h2>
