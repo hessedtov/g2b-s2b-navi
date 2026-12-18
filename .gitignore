@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+# 빌드할 때마다 새로 만들어지는 파일
+src/index-data.json
+public/docs/
+public/sources.html
+SOURCES.md
+# 원본 자료는 공개 가능한 것만 올립니다(README의 '공개 저장소에 든 자료' 참고)
+data/sources/*.md
+!data/sources/rules.md

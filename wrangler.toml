@@ -1,0 +1,10 @@
+# Cloudflare Workers 설정 파일
+name = "school-admin-guide"        # 서버 이름 → 주소가 https://school-admin-guide.<계정>.workers.dev 가 됩니다
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# 문서 전문은 정적 파일로 올립니다(무료·무제한). 모든 요청은 서버 코드가 먼저 받습니다.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
